@@ -1,0 +1,43 @@
+body {
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.panel {
+    display: flex;
+    margin-top: 50px;
+}
+
+.box {
+    height: 150px;
+    width: 150px;
+    border: 10px solid black;
+    border-radius: 20px;
+}
+
+.one {
+    background-color: #D55075;
+    margin: 0px 5px 10px 0px;
+}
+
+.two {
+    background-color: #54b090;
+    margin: 0px 0px 10px 7px;
+}
+
+.three {
+    background-color: #7694F3;
+    margin: 0px 5px 0px 0px;
+}
+
+.four {
+    background-color: #FA9141;
+    margin: 0px 0px 0px 7px;
+}
