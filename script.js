@@ -1,10 +1,14 @@
 let generatedSequence = [];
 let playerSequence = [];
 let levelCount;
+let glowSequenceActive = false;
 const levelDisplay = document.querySelector(".level");
 
 const button1 = document.querySelector(".one");
 button1.addEventListener("click", () => {
+    if (glowSequenceActive === true) {
+        return;
+    }
     glowButton("red");
     playerSequence.push("red");
     if (playerSequence.length === generatedSequence.length) {
@@ -18,6 +22,9 @@ button1.addEventListener("click", () => {
 
 const button2 = document.querySelector(".two");
 button2.addEventListener("click", () => {
+    if (glowSequenceActive === true) {
+        return;
+    }
     glowButton("green");
     playerSequence.push("green");
     if (playerSequence.length === generatedSequence.length) {
@@ -31,6 +38,9 @@ button2.addEventListener("click", () => {
 
 const button3 = document.querySelector(".three");
 button3.addEventListener("click", () => {
+    if (glowSequenceActive === true) {
+        return;
+    }
     glowButton("blue");
     playerSequence.push("blue");
     if (playerSequence.length === generatedSequence.length) {
@@ -44,6 +54,9 @@ button3.addEventListener("click", () => {
 
 const button4 = document.querySelector(".four");
 button4.addEventListener("click", () => {
+    if (glowSequenceActive === true) {
+        return;
+    }
     glowButton("orange");
     playerSequence.push("orange");
     if (playerSequence.length === generatedSequence.length) {
@@ -99,8 +112,18 @@ function glowButton(color) {
 }
 
 function glowSequence(colors) {
-    colors.forEach((color, index) => {
-        setTimeout(glowButton, 1500 * (index + 1), color);
+    glowSequenceActive = true;
+    const currentlyGlowing = new Promise((resolve) => {
+        colors.forEach((color, index) => {
+            setTimeout(() => {
+                glowButton(color);
+                if (index === colors.length - 1) {
+                    resolve("End of glow sequence reached");
+                }
+            }, 1500 * (index + 1));
+        });
+    }).then(() => {
+        glowSequenceActive = false;
     });
 }
 
